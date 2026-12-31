@@ -136,8 +136,8 @@ class AIMEEval(Eval):
                 return raw_answer
             
             # For AIME problems, the answer is usually a number
-            # If it's the last content in the boxed content, try to extract just the number
-            number_match = re.search(r'(\d+)$', raw_answer)
+            # If the boxed content is an assignment like "x = 42", extract just the number
+            number_match = re.search(r'=\s*(\d+)$', raw_answer)
             if number_match:
                 return number_match.group(1)
             
